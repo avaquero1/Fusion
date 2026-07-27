@@ -49,19 +49,6 @@ Open **Settings** (⚙, top right of the chat) → **Connections**:
 Every connection has a **Test** button that makes one call and reports what
 happened.
 
-## Building from source
-
-```
-git clone <this-repo>
-cd fusion
-npm install
-npm run tauri dev      # run it
-npm run tauri build    # produce an installer under src-tauri/target/release/bundle/nsis
-```
-
-Requires Node 20+, Rust (stable, MSVC toolchain), and the Visual Studio Build
-Tools "Desktop development with C++" workload on Windows.
-
 ## How it's built
 
 - **Tauri 2** — the pipeline, provider integrations, auth, storage, and
