@@ -1,0 +1,13 @@
+# Static C runtime for shipped Windows builds.
+#
+# Rust's MSVC target links the CRT dynamically by default, which makes
+# VCRUNTIME140.dll a hidden prerequisite: it ships with the Visual C++
+# redistributable, not with Windows, so a clean install that has never run a
+# redist-installing app fails to launch Fusion with a missing-DLL error and no
+# explanation. Linking it statically costs a few hundred KB and removes the
+# prerequisite entirely.
+#
+# Verify after changing this: the release exe's import table must not list
+# VCRUNTIME140.dll (see scripts/verify-clean.ps1 and RELEASE-CHECKLIST.md).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,15 @@
+[package]
+name = "fusion-store"
+version = "1.1.0"
+edition = "2021"
+description = "SQLite persistence behind the core Repo trait: versioned migrations, single connection on a dedicated actor thread."
+
+[dependencies]
+fusion-core = { path = "../fusion-core" }
+rusqlite = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

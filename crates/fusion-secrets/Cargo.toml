@@ -1,0 +1,8 @@
+[package]
+name = "fusion-secrets"
+version = "1.1.0"
+edition = "2021"
+description = "OS keystore facade — secrets never touch SQLite or config files."
+
+[dependencies]
+keyring = { workspace = true }

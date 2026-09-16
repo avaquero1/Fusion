@@ -1,0 +1,20 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+*.stackdump
+*.log
+release/
+
+# Local files that must never be committed
+.vite/
+.vite-temp/
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.pdb
+.DS_Store
+Thumbs.db

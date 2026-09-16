@@ -1,0 +1,16 @@
+[package]
+name = "fusion-providers"
+version = "1.1.0"
+edition = "2021"
+description = "Worker transports behind the core Provider trait: Anthropic SSE, OpenAI-compatible SSE, Claude/Codex CLI subprocesses, ambient discovery."
+
+[dependencies]
+fusion-core = { path = "../fusion-core" }
+fusion-secrets = { path = "../fusion-secrets" }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+futures = { workspace = true }
+reqwest = { workspace = true }
+dirs = { workspace = true }

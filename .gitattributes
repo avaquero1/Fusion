@@ -1,0 +1,6 @@
+# Store and check out every text file with LF endings so the tree matches
+# what the release gate verified, on any contributor machine.
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.exe binary

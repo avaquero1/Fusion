@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/fusion-core",
+    "crates/fusion-providers",
+    "crates/fusion-store",
+    "crates/fusion-secrets",
+    "src-tauri",
+]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+async-trait = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "time", "io-util", "fs", "sync"] }
+tokio-util = "0.7"
+futures = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+keyring = { version = "3", features = ["windows-native"] }
+dirs = "5"
+
+[profile.release]
+strip = true
+lto = true
+
+# Keep dev builds lean: full debuginfo for ~430 dependency crates balloons
+# target/ to several GB. Line tables keep useful backtraces at a fraction of
+# the size.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

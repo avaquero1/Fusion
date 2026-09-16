@@ -1,0 +1,37 @@
+[package]
+name = "fusion-app"
+version = "1.1.0"
+edition = "2021"
+description = "Fusion — multi-model brainstorm chat (panel, judge, synthesizer). Tauri shell."
+
+# The binary keeps the product name.
+[[bin]]
+name = "fusion"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+fusion-core = { path = "../crates/fusion-core" }
+fusion-providers = { path = "../crates/fusion-providers" }
+fusion-store = { path = "../crates/fusion-store" }
+fusion-secrets = { path = "../crates/fusion-secrets" }
+tauri = { version = "2", features = [] }
+# One process per machine: two instances would run independent run registries
+# against the same WAL database.
+tauri-plugin-single-instance = "2"
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+reqwest = { workspace = true }
+
+# Native message box for startup failures (no console exists in a GUI build)
+# and ShellExecute for opening provider sign-up pages in the real browser.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+] }
